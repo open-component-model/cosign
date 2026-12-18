@@ -24,9 +24,11 @@ upstream has not released yet ([security patches](docs/maintenance.md#security-p
 | tags `vX.Y.Z+ocm.N` | Releases cut from `ocm/vX.Y.Z` |
 
 `overlay/` is copied onto every new maintenance branch and kept current on the highest one: it
-replaces upstream's workflows and Dependabot config with `OCM CI` and `OCM Release`, and adds
-`.github/ocm/` (version pins, FIPS verification, image Containerfile). Never edit overlay files
-on a maintenance branch; change `overlay/` on `main` and Sync upstream propagates it.
+replaces upstream's workflows and Dependabot config with `OCM CI` and `OCM Release`, adds
+`.github/ocm/` (version pins, FIPS verification, image Containerfile), and sets the OCM code
+owners in `.github/CODEOWNERS`, which GitHub reads before upstream's root `CODEOWNERS`. Never
+edit overlay files on a maintenance branch; change `overlay/` on `main` and Sync upstream
+propagates it.
 
 ## Automation
 

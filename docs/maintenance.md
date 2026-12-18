@@ -49,11 +49,11 @@ dispatches OCM Release on the highest maintenance branch at 06:00 UTC.
 
 OCM Release only releases when something changed since the last `vX.Y.Z+ocm.N` tag outside
 the overlay (`go.mod`/`go.sum`, sources), in `.github/ocm/Containerfile`, or in `GO_VERSION`.
-Other overlay changes (workflows, scripts, test pins) ship with the next such release; a
-run without one ends after the `version` job ("nothing to release"). Runs are serialized per
-branch, and snapshots already included in a published release also skip. Rapid pushes may
-coalesce; not every commit gets a separate release. Dispatching OCM Release or Release schedule
-by hand remains safe.
+Other overlay changes (workflows, scripts, test pins, code owners) ship with the next such
+release; a run without one ends after the `version` job ("nothing to release"). Runs are
+serialized per branch, and snapshots already included in a published release also skip. Rapid
+pushes may coalesce; not every commit gets a separate release. Dispatching OCM Release or
+Release schedule by hand remains safe.
 
 Renovate reads its config from `main`. The PR dry run therefore checks the workflow change
 (base branch pick in the job summary) but not a config change in the same PR: before
