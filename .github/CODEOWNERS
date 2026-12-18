@@ -1,0 +1,6 @@
+# Code owners on the ocm/v* maintenance branches. GitHub reads .github/CODEOWNERS before the
+# root CODEOWNERS that comes with the upstream sources, so this file replaces upstream's owners.
+*       @open-component-model/Maintainers
+
+# Changes to code ownership require admin permissions
+/.github/CODEOWNERS     @open-component-model/admins
